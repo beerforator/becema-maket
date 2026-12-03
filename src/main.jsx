@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 import Drawing from "./Drawing";
+import {sitePath} from "./sitePaths";
 
 const ANIMATION_DURATION = 6200;
 
@@ -9,13 +10,13 @@ const views = {
   angle: {
     label: "Ракурс ¾",
     name: "Из чертежа в объём",
-    image: "/images/angle-v3.png",
-    drawingImage: "/images/angle-v2.png",
+    image: sitePath("/images/angle-v3.png"),
+    drawingImage: sitePath("/images/angle-v2.png"),
   },
   profile: {
     label: "В профиль",
     name: "Из чертежа в каталог",
-    image: "/images/profile-v2.png",
+    image: sitePath("/images/profile-v2.png"),
   },
 };
 const clamp = (n) => Math.min(1, Math.max(0, n));
@@ -26,7 +27,7 @@ const smooth = (n) => {
 function Logo() {
   return (
     <a className="logo" href="#" aria-label="Бецема — на главную">
-      <img className="brand-mark" src="/images/becema-logo.png" alt="" />
+      <img className="brand-mark" src={sitePath("/images/becema-logo.png")} alt="" />
       <strong>БЕЦЕМА</strong>
       <small>
         МАШИНОСТРОИТЕЛЬНЫЙ
@@ -452,7 +453,7 @@ function App() {
               >
                 <div className="category-image">
                   <img
-                    src={"/images/" + c.image}
+                    src={sitePath("/images/" + c.image)}
                     alt={c.title}
                     loading="lazy"
                   />
@@ -469,7 +470,7 @@ function App() {
         <section className="production section" id="production">
           <div className="production-image">
             <img
-              src="/images/factory.jpg"
+              src={sitePath("/images/factory.jpg")}
               alt="Производство техники на заводе Бецема"
               loading="lazy"
             />

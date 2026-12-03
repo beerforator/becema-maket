@@ -4,9 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 4186",
+    "dev": "vite --host 127.0.0.1 --port 4189",
     "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 4186"
+    "build:pages": "vite build --mode pages && node scripts/finish-pages.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4189",
+    "preview:pages": "vite preview --mode pages --host 127.0.0.1 --port 4189"
   },
   "dependencies": {
     "react": "19.2.8",
